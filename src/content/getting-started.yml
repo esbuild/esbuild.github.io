@@ -271,9 +271,19 @@ body:
       You also may not want to bundle your dependencies with esbuild. There
       are many node-specific features that esbuild doesn't support while
       bundling such as `__dirname`, `import.meta.url`, `fs.readFileSync`,
-      and `*.node` native binary modules. You can exclude all of your
-      dependencies from the bundle by setting [packages](/api/#packages)
-      to external:
+      and `*.node` native binary modules.
+
+  - p: >
+      Some of these problems appear only at runtime. For example, a dependency
+      that calls `fs.readFileSync()` on a path relative to `__dirname` may look
+      for its data file next to the bundle and fail to find it. Importing a
+      `.node` file without a configured loader produces a build error. Bundling
+      `import.meta.url` to CommonJS emits a warning and leaves the property
+      undefined at runtime.
+
+  - p: >
+      You can exclude all of your dependencies from the bundle by setting
+      [packages](/api/#packages) to external:
 
   - example:
       in:
